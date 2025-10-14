@@ -1,13 +1,17 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-// We'll import the translation files here in the next step
+// Import our translation files
+import enTranslations from './locales/en.json';
+import hiTranslations from './locales/hi.json';
+
+// The resources object now uses the imported translations
 const resources = {
   en: {
-    translation: {}
+    translation: enTranslations
   },
   hi: {
-    translation: {}
+    translation: hiTranslations
   }
 };
 

@@ -6,6 +6,228 @@
     "clientServices": "Client Services",
     "contact": "Contact"
   },
+  "footer": {
+    "title": "Viplove Saini",
+    "subtitle": "LIC Development Officer",
+    "description": "Your trusted partner for life insurance solutions in Roorkee and surrounding areas. Providing comprehensive insurance coverage and agent recruitment opportunities.",
+    "contactTitle": "Contact Information",
+    "whatsapp": "WhatsApp",
+    "addressLine1": "LIC Office, Civil Lines",
+    "addressLine2": "Roorkee, Uttarakhand 247667",
+    "copyright": "© 2025 All rights reserved | Developed by Viplove Saini, LIC Development Officer, Roorkee"
+  },
+  "clientServices": {
+    "meta": {
+      "title": "LIC Insurance Products Roorkee - Life Insurance, Pension, Child Plans",
+      "description": "Comprehensive LIC insurance products in Roorkee. Term life insurance, pension plans, child education, health insurance, ULIP. Get quotes and expert advice.",
+      "keywords": "LIC products Roorkee, life insurance Roorkee, pension plans, child education insurance, health insurance, ULIP plans, term insurance"
+    },
+    "hero": {
+      "title": "Comprehensive Insurance Solutions",
+      "subtitle": "Discover LIC's wide range of insurance products designed to protect and grow your wealth. Serving Roorkee and surrounding areas.",
+      "tagline": "Personalized Insurance Solutions",
+      "subTagline": "Expert guidance for your financial security"
+    },
+    "productsSection": {
+      "title": "Our Insurance Products",
+      "subtitle": "Choose from our comprehensive range of insurance products, each designed to meet specific financial goals and protection needs."
+    },
+    "products": {
+      "term": {
+        "title": "Term Life Insurance",
+        "description": "Pure protection at affordable premiums. Secure your family's future with high coverage.",
+        "features": ["High Sum Assured", "Low Premium", "Tax Benefits", "Flexible Terms"]
+      },
+      "endowment": {
+        "title": "Endowment Plans",
+        "description": "Combination of insurance and investment. Guaranteed returns with life cover.",
+        "features": ["Guaranteed Returns", "Life Cover", "Maturity Benefits", "Loan Facility"]
+      },
+      "ulip": {
+        "title": "ULIP Plans",
+        "description": "Market-linked investment with insurance. Grow your wealth while staying protected.",
+        "features": ["Market Returns", "Fund Switching", "Tax Benefits", "Flexible Premiums"]
+      },
+      "pension": {
+        "title": "Pension Plans",
+        "description": "Secure retirement with regular income. Build your retirement corpus systematically.",
+        "features": ["Regular Income", "Tax Benefits", "Flexible Options", "Guaranteed Pension"]
+      },
+      "child": {
+        "title": "Child Education Plans",
+        "description": "Ensure your child's education dreams come true. Planned savings for education goals.",
+        "features": ["Education Fund", "Waiver Benefits", "Flexible Payouts", "Tax Savings"]
+      }
+    },
+    "card": {
+      "popular": "Most Popular",
+      "getQuote": "Get Quote",
+      "learnMore": "Learn More"
+    },
+    "toast": {
+      "title": "Quote Request Received!",
+      "description": "We'll contact you soon with {{productTitle}} details and a personalized quote."
+    }
+  },
+  "home": {
+    "hero": {
+      "line1": "Secure Your Future with",
+      "line2": "LIC Roorkee",
+      "subtitle": "Your trusted Development Officer serving Roorkee and surrounding areas. Comprehensive life insurance solutions and lucrative agent opportunities.",
+      "bimaSakhiButton": "Bima Sakhi Yojana",
+      "agentButton": "Become an Agent",
+      "consultationTitle": "Professional Insurance Consultation",
+      "consultationSubtitle": "Personalized solutions for your family's security"
+    },
+    "features": {
+      "title": "Why Choose Viplove Saini?",
+      "subtitle": "With months of experience and a commitment to excellence, we provide unmatched insurance solutions and career opportunities in Roorkee and nearby.",
+      "trusted": {
+        "title": "Trusted Protection",
+        "description": "Comprehensive life insurance coverage for you and your family"
+      },
+      "network": {
+        "title": "Agent Network",
+        "description": "Join our growing network of successful insurance agents"
+      },
+      "growth": {
+        "title": "Financial Growth",
+        "description": "Build wealth with our investment and retirement plans"
+      },
+      "award": {
+        "title": "Award Winning",
+        "description": "India's most trusted life insurance company since 1956"
+      }
+    },
+    "cta": {
+      "title": "Ready to Get Started?",
+      "subtitle": "Whether you're looking for comprehensive insurance coverage or a rewarding career as an LIC agent, we're here to help you succeed.",
+      "contactButton": "Contact Us Today",
+      "applyButton": "Apply as Agent"
+    }
+  },
+  "agentRecruitment": {
+    "meta": {
+      "title": "LIC Agent Recruitment Roorkee - Join Our Team | High Commission & Training",
+      "description": "Join LIC as an insurance agent in Roorkee. Flexible hours, high commission up to 35%, IRDA certified training. Apply now for agent recruitment in Uttarakhand.",
+      "keywords": "LIC agent recruitment Roorkee, insurance agent jobs Roorkee, LIC career opportunities, IRDA training, insurance agent commission"
+    },
+    "hero": {
+      "title": "Join the LIC Family",
+      "subtitle": "Start your rewarding career as an LIC Agent in Roorkee. Enjoy flexible hours, high commissions, and comprehensive training.",
+      "tagline": "Now Recruiting in Roorkee & Bhagwanpur",
+      "subTagline": "Limited positions available - Apply today!"
+    },
+    "benefits": {
+      "title": "Why Become an LIC Agent?",
+      "subtitle": "Join India's most trusted insurance company and build a successful career with unlimited earning potential and comprehensive support.",
+      "flexibleHours": { "title": "Flexible Working Hours", "description": "Work at your own pace and schedule. Perfect for part-time or full-time commitment." },
+      "highCommission": { "title": "High Commission Structure", "description": "Earn attractive commissions up to 35% on first year premium and renewal bonuses." },
+      "training": { "title": "IRDA Certified Training", "description": "Comprehensive training program with IRDA certification and ongoing support." },
+      "careerGrowth": { "title": "Career Growth", "description": "Clear promotion path from Agent to Development Officer and beyond." },
+      "teamBuilding": { "title": "Team Building", "description": "Build your own team and earn override commissions on team performance." },
+      "rewards": { "title": "Recognition & Rewards", "description": "Regular awards, incentives, and recognition for top performers." }
+    },
+    "eligibility": {
+      "title": "Eligibility Requirements",
+      "description": "Basic qualifications to become an LIC Agent",
+      "points": [
+        "Minimum 18 years of age",
+        "Class 10th pass (minimum qualification)",
+        "Good communication skills",
+        "Willingness to learn and grow",
+        "Basic computer knowledge preferred",
+        "Local area knowledge is an advantage"
+      ],
+      "trainingProcessTitle": "Training Process:",
+      "trainingProcessSteps": [
+        "Submit application and documents",
+        "Attend orientation session",
+        "Complete 25-hour IRDA training",
+        "Pass the licensing exam",
+        "Start earning immediately!"
+      ]
+    },
+    "form": {
+      "title": "Apply Now",
+      "description": "Fill out the form below to start your LIC agent journey",
+      "fullNameLabel": "Full Name *",
+      "fullNamePlaceholder": "Enter your full name",
+      "phoneLabel": "Phone Number *",
+      "phonePlaceholder": "Enter your phone number",
+      "emailLabel": "Email Address *",
+      "emailPlaceholder": "Enter your email address",
+      "educationLabel": "Educational Qualification *",
+      "educationPlaceholder": "e.g., Class 12th, Graduate, etc.",
+      "experienceLabel": "Previous Experience (if any)",
+      "experiencePlaceholder": "Sales, insurance, or other relevant experience",
+      "motivationLabel": "Why do you want to become an LIC Agent? *",
+      "motivationPlaceholder": "Tell us about your motivation and goals",
+      "submitButton": "Submit Application",
+      "submittingButton": "Submitting..."
+    },
+    "successStories": {
+      "title": "Success Stories from Roorkee",
+      "subtitle": "Real agents, real success stories from our Team",
+      "agent1": {
+        "name": "Rubi Saini",
+        "since": "LIC Agent since 2024",
+        "quote": "\"Joining LIC changed my life completely. From a housewife to earning ₹50,000+ monthly, the training and support provided helped me build confidence and financial independence.\"",
+        "earnings": "Monthly Earnings: ₹50,000+"
+      },
+      "agent2": {
+        "name": "Rajesh Kumar",
+        "since": "LIC Agent since 2018",
+        "quote": "\"Started part-time while running my shop. Now LIC is my primary income source. The flexible hours allowed me to grow gradually\"",
+        "earnings": "Monthly Earnings: ₹75,000+"
+      }
+    },
+    "toast": {
+      "successTitle": "Application Submitted Successfully!",
+      "successDescription": "Thank you for your interest. We'll contact you within 2-3 business days.",
+      "errorTitle": "Error Sending Application"
+    }
+  },
+  "contact": {
+    "meta": {
+      "title": "Contact Viplove Saini - LIC Development Officer Roorkee",
+      "description": "Contact Viplove Saini, LIC Development Officer in Roorkee, for insurance quotes, policy support, and agent recruitment. Office in Civil Lines, Roorkee. Call +91 8439712571.",
+      "keywords": "LIC Roorkee contact, Viplove Saini LIC, LIC office Roorkee, insurance quotes Roorkee, LIC development officer contact, LIC Uttarakhand"
+    },
+    "hero": {
+      "title": "Get in Touch",
+      "subtitle": "Ready to secure your future or start your LIC agent career? Contact our Roorkee office for personalized assistance.",
+      "tagline": "Quick Response Guaranteed",
+      "subTagline": "We respond to all inquiries within 24 hours"
+    },
+    "form": {
+      "title": "Send us a Message",
+      "description": "Fill out the form below and we'll get back to you as soon as possible",
+      "fullNameLabel": "Full Name *",
+      "phoneLabel": "Phone Number *",
+      "emailLabel": "Email Address *",
+      "subjectLabel": "Subject *",
+      "messageLabel": "Message *",
+      "submitButton": "Send Message",
+      "submittingButton": "Sending..."
+    },
+    "info": {
+      "mapTitle": "Find Our Office",
+      "mapDescription": "Located in the heart of Roorkee for easy accessibility",
+      "mapLocation": "LIC Office, Civil Lines",
+      "mapCity": "Roorkee, Uttarakhand 247667",
+      "mapPlaceholder": "Interactive map would be integrated here",
+      "assistanceTitle": "Need Immediate Assistance?",
+      "callNow": "Call Now",
+      "whatsapp": "WhatsApp",
+      "whatsappDescription": "Quick responses available"
+    },
+    "toast": {
+      "successTitle": "Message Sent Successfully!",
+      "successDescription": "Thank you for contacting us. We'll respond within 24 hours.",
+      "errorTitle": "Error Sending Message"
+    }
+  },
   "bimaSakhi": {
     "meta": {
       "title": "LIC Bima Sakhi Yojana Roorkee - Empowering Women",

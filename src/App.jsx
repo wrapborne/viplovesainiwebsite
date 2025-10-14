@@ -1,5 +1,7 @@
 import React, { Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+// We no longer need I18nextProvider or to import i18n here
+
 import { Toaster } from '@/components/ui/toaster';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -8,7 +10,6 @@ import AgentRecruitmentPage from '@/pages/AgentRecruitmentPage';
 import ClientServicesPage from '@/pages/ClientServicesPage';
 import ContactPage from '@/pages/ContactPage';
 import BimaSakhiPage from '@/pages/BimaSakhiPage';
-import './i18n'; // Make sure i18n is imported
 
 // A simple loading component to show while translations are loading
 const LoadingFallback = () => (
@@ -20,6 +21,7 @@ const LoadingFallback = () => (
 function App() {
   return (
     <Suspense fallback={<LoadingFallback />}>
+      {/* The I18nextProvider has been removed from here */}
       <Router>
         <div className="min-h-screen flex flex-col">
           <Navbar />

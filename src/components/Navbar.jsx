@@ -20,6 +20,8 @@ const Navbar = () => {
   const isActive = (path) => location.pathname === path;
 
   const changeLanguage = (lng) => {
+    // --- DEBUG CHECKPOINT ---
+    console.log(`Button clicked! Attempting to change language to: ${lng}`);
     i18n.changeLanguage(lng);
   };
 
@@ -119,4 +121,4 @@ const Navbar = () => {
   );
 };
 
-export default Navbar;npm
+export default Navbar;
