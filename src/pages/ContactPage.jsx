@@ -11,6 +11,7 @@ import { Phone, Mail, MapPin, Clock, MessageCircle, Send } from 'lucide-react';
 
 const ContactPage = () => {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -53,31 +54,54 @@ const ContactPage = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    console.log("Checkpoint 1: handleSubmit function started.");
+
+    setIsSubmitting(true);
+
+    const finalData = { ...formData, access_key: "63cc977d-12a7-4c22-be40-fdbd2a1b226e" };
+    console.log("Checkpoint 2: Data prepared for submission.", finalData);
     
-    const inquiries = JSON.parse(localStorage.getItem('clientInquiries') || '[]');
-    const newInquiry = {
-      id: Date.now(),
-      ...formData,
-      submittedAt: new Date().toISOString(),
-      status: 'new'
-    };
-    inquiries.push(newInquiry);
-    localStorage.setItem('clientInquiries', JSON.stringify(inquiries));
+    try {
+      console.log("Checkpoint 3: Attempting to send data via fetch...");
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(finalData)
+      });
 
-    toast({
-      title: "Message Sent Successfully!",
-      description: "Thank you for contacting us. We'll respond within 24 hours.",
-    });
+      const result = await response.json();
+      console.log("Checkpoint 4: Received response from server.", result);
 
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      subject: '',
-      message: ''
-    });
+      if (result.success) {
+        toast({
+          title: "Message Sent Successfully!",
+          description: "Thank you for contacting us. We'll respond within 24 hours.",
+        });
+        setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
+      } else {
+        console.error("Server responded with an error:", result);
+        toast({
+          title: "Error Sending Message",
+          description: result.message || "An unknown error occurred.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error("Checkpoint 5: An error occurred in the try-catch block.", error);
+      toast({
+        title: "Error Sending Message",
+        description: "A network error occurred. Please try again later.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+      console.log("Checkpoint 6: handleSubmit function finished.");
+    }
   };
 
   return (
@@ -86,6 +110,7 @@ const ContactPage = () => {
         <title>Contact Viplove Saini - LIC Development Officer Roorkee</title>
         <meta name="description" content="Contact Viplove Saini, LIC Development Officer in Roorkee, for insurance quotes, policy support, and agent recruitment. Office in Civil Lines, Roorkee. Call +91 8439712571." />
         <meta name="keywords" content="LIC Roorkee contact, Viplove Saini LIC, LIC office Roorkee, insurance quotes Roorkee, LIC development officer contact, LIC Uttarakhand" />
+
       </Helmet>
 
       {/* Hero Section */}
@@ -245,9 +270,9 @@ const ContactPage = () => {
                       />
                     </div>
 
-                    <Button type="submit" className="w-full btn-primary text-lg py-3">
+                    <Button type="submit" className="w-full btn-primary text-lg py-3" disabled={isSubmitting}>
                       <Send className="w-5 h-5 mr-2" />
-                      Send Message
+                      {isSubmitting ? "Sending..." : "Send Message"}
                     </Button>
                   </form>
                 </CardContent>
@@ -307,57 +332,12 @@ const ContactPage = () => {
                       <p className="text-green-600">Quick responses available</p>
                     </div>
                   </div>
-
-                  {/*<div className="p-4 bg-yellow-50 rounded-lg border-l-4 border-yellow-400">
-                    <p className="text-sm text-yellow-800">
-                      <strong>Emergency Claims:</strong> For urgent claim assistance, 
-                      call our 24/7 helpline at 022-68276827
-                    </p>
-                  </div>
-                  */}
                 </CardContent>
               </Card>
             </motion.div>
           </div>
         </div>
       </section>
-
-      {/* Service Areas */}
-      {/*<section className="section-padding">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-              Areas We Serve
-            </h2>
-            <p className="text-xl text-gray-600 mb-8">
-              Providing comprehensive LIC services across Uttarakhand and nearby regions
-            </p>
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 max-w-5xl mx-auto">
-              {[
-                'Roorkee', 'Haridwar', 'Dehradun', 'Rishikesh', 
-                'Muzaffarnagar', 'Saharanpur', 'Hardwar Rural', 'Laksar',
-                'Jwalapur', 'Bhagwanpur', 'Landhaura', 'Manglaur'
-              ].map((area, index) => (
-                <motion.div
-                  key={area}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.4, delay: index * 0.05 }}
-                  className="bg-blue-50 text-blue-700 px-3 py-2 rounded-lg font-semibold text-sm"
-                >
-                  {area}
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-      */}
     </>
   );
 };

@@ -11,12 +11,14 @@ import { Baby as Woman, DollarSign, GraduationCap, TrendingUp, CheckCircle, Star
 
 const BimaSakhiPage = () => {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     age: '',
     qualification: '',
+    pincode: '',
     address: ''
   });
 
@@ -58,32 +60,48 @@ const BimaSakhiPage = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    const applications = JSON.parse(localStorage.getItem('bimaSakhiApplications') || '[]');
-    const newApplication = {
-      id: Date.now(),
-      ...formData,
-      submittedAt: new Date().toISOString(),
-      status: 'pending'
-    };
-    applications.push(newApplication);
-    localStorage.setItem('bimaSakhiApplications', JSON.stringify(applications));
+    setIsSubmitting(true);
 
-    toast({
-      title: "Application for Bima Sakhi Submitted!",
-      description: "Thank you for your interest. We will review your application and contact you shortly.",
-    });
+    const finalData = { ...formData, access_key: "63cc977d-12a7-4c22-be40-fdbd2a1b226e", subject: "New Bima Sakhi Application" };
 
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      age: '',
-      qualification: '',
-      address: ''
-    });
+    try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json"
+            },
+            body: JSON.stringify(finalData)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            toast({
+              title: "Application for Bima Sakhi Submitted!",
+              description: "Thank you for your interest. We will review your application and contact you shortly.",
+            });
+            setFormData({ name: '', email: '', phone: '', age: '', qualification: '', pincode: '', address: '' });
+        } else {
+            console.error("Error submitting form:", result);
+            toast({
+              title: "Error Sending Application",
+              description: result.message || "An unknown error occurred.",
+              variant: "destructive",
+            });
+        }
+    } catch (error) {
+        console.error("Submission error:", error);
+        toast({
+            title: "Error Sending Application",
+            description: "A network error occurred. Please try again later.",
+            variant: "destructive",
+        });
+    } finally {
+        setIsSubmitting(false);
+    }
   };
 
   return (
@@ -92,6 +110,7 @@ const BimaSakhiPage = () => {
         <title>LIC Bima Sakhi Yojana Roorkee - Empowering Women</title>
         <meta name="description" content="Join the LIC Bima Sakhi Yojana in Roorkee. A special scheme for women (18-70 yrs, 10th pass) with a monthly stipend up to ₹7,000. Apply now for financial independence." />
         <meta name="keywords" content="LIC Bima Sakhi Yojana Roorkee, women empowerment LIC, government scheme for women, insurance jobs for women Roorkee, LIC stipend scheme" />
+
       </Helmet>
 
       {/* Hero Section */}
@@ -240,14 +259,14 @@ const BimaSakhiPage = () => {
                     </div>
                     <div>
                       <Label htmlFor="pincode">Pincode *</Label>
-                      <Input id="pincode" name="pincode" type="number" value={formData.address} onChange={handleInputChange} required placeholder="Your Pincode" />
+                      <Input id="pincode" name="pincode" type="number" value={formData.pincode} onChange={handleInputChange} required placeholder="Your Pincode" />
                     </div>
                     <div>
                       <Label htmlFor="address">Full Address *</Label>
                       <Textarea id="address" name="address" value={formData.address} onChange={handleInputChange} required placeholder="Your complete residential address" rows={3} />
                     </div>
-                    <Button type="submit" className="w-full btn-primary text-lg py-3">
-                      Submit Application
+                    <Button type="submit" className="w-full btn-primary text-lg py-3" disabled={isSubmitting}>
+                      {isSubmitting ? "Submitting..." : "Submit Application"}
                     </Button>
                   </form>
                 </CardContent>

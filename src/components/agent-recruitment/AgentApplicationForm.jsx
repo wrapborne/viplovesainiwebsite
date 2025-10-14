@@ -8,6 +8,7 @@ import { useToast } from '@/components/ui/use-toast';
 
 const AgentApplicationForm = () => {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -24,32 +25,48 @@ const AgentApplicationForm = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    const applications = JSON.parse(localStorage.getItem('agentApplications') || '[]');
-    const newApplication = {
-      id: Date.now(),
-      ...formData,
-      submittedAt: new Date().toISOString(),
-      status: 'pending'
-    };
-    applications.push(newApplication);
-    localStorage.setItem('agentApplications', JSON.stringify(applications));
+    setIsSubmitting(true);
 
-    toast({
-      title: "Application Submitted Successfully!",
-      description: "Thank you for your interest. We'll contact you within 2-3 business days.",
-    });
+    const finalData = { ...formData, access_key: "63cc977d-12a7-4c22-be40-fdbd2a1b226e", subject: "New Agent Application" };
 
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      education: '',
-      experience: '',
-      motivation: ''
-    });
+    try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json"
+            },
+            body: JSON.stringify(finalData)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            toast({
+              title: "Application Submitted Successfully!",
+              description: "Thank you for your interest. We'll contact you within 2-3 business days.",
+            });
+            setFormData({ name: '', email: '', phone: '', education: '', experience: '', motivation: '' });
+        } else {
+            console.error("Error submitting form:", result);
+            toast({
+              title: "Error Sending Application",
+              description: result.message || "An unknown error occurred.",
+              variant: "destructive",
+            });
+        }
+    } catch (error) {
+        console.error("Submission error:", error);
+        toast({
+            title: "Error Sending Application",
+            description: "A network error occurred. Please try again later.",
+            variant: "destructive",
+        });
+    } finally {
+        setIsSubmitting(false);
+    }
   };
 
   return (
@@ -139,8 +156,8 @@ const AgentApplicationForm = () => {
             />
           </div>
 
-          <Button type="submit" className="w-full btn-primary text-lg py-3">
-            Submit Application
+          <Button type="submit" className="w-full btn-primary text-lg py-3" disabled={isSubmitting}>
+            {isSubmitting ? "Submitting..." : "Submit Application"}
           </Button>
         </form>
       </CardContent>
