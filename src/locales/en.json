@@ -1,0 +1,78 @@
+{
+  "nav": {
+    "home": "Home",
+    "agentRecruitment": "Agent Recruitment",
+    "bimaSakhi": "Bima Sakhi Yojana",
+    "clientServices": "Client Services",
+    "contact": "Contact"
+  },
+  "bimaSakhi": {
+    "meta": {
+      "title": "LIC Bima Sakhi Yojana Roorkee - Empowering Women",
+      "description": "Join the LIC Bima Sakhi Yojana in Roorkee. A special scheme for women (18-70 yrs, 10th pass) with a monthly stipend up to ₹7,000. Apply now for financial independence.",
+      "keywords": "LIC Bima Sakhi Yojana Roorkee, women empowerment LIC, government scheme for women, insurance jobs for women Roorkee, LIC stipend scheme"
+    },
+    "hero": {
+      "title": "LIC Bima Sakhi Yojana",
+      "subtitle": "A Golden Opportunity for Women in Roorkee to Achieve Financial Independence and a Prestigious Career.",
+      "tagline": "Empowering Women, Securing Futures",
+      "subTagline": "Join a movement of self-reliant women today!"
+    },
+    "benefits": {
+      "title": "Benefits of Bima Sakhi Yojana",
+      "description": "This scheme is designed to provide women with a stable income, valuable skills, and a path to a successful career.",
+      "stipend": {
+        "title": "Guaranteed Stipend",
+        "description": "Earn a fixed monthly stipend: ₹7,000 (1st year), ₹6,000 (2nd year), and ₹5,000 (3rd year)."
+      },
+      "independence": {
+        "title": "Financial Independence",
+        "description": "A special opportunity for women to build a stable career and achieve financial freedom."
+      },
+      "training": {
+        "title": "Professional Training",
+        "description": "Receive comprehensive training to become a certified insurance professional at no cost."
+      },
+      "progression": {
+        "title": "Career Progression",
+        "description": "Excellent performance can lead to a promotion to the esteemed position of Development Officer."
+      }
+    },
+    "eligibility": {
+      "title": "Eligibility Criteria",
+      "description": "Simple requirements to join the Bima Sakhi scheme.",
+      "points": [
+        "Exclusively for women",
+        "Age: 18 - 70 years",
+        "Minimum Qualification: Class 10th Pass",
+        "Residing in the local area",
+        "A desire to be self-reliant"
+      ]
+    },
+    "form": {
+      "title": "Apply for Bima Sakhi",
+      "description": "Fill the form to take the first step towards your new career.",
+      "fullNameLabel": "Full Name *",
+      "fullNamePlaceholder": "Your full name",
+      "phoneLabel": "Phone Number *",
+      "phonePlaceholder": "Your phone number",
+      "emailLabel": "Email Address *",
+      "emailPlaceholder": "Your email address",
+      "ageLabel": "Age *",
+      "agePlaceholder": "e.g., 25",
+      "qualificationLabel": "Qualification *",
+      "qualificationPlaceholder": "e.g., 10th Pass",
+      "pincodeLabel": "Pincode *",
+      "pincodePlaceholder": "Your Pincode",
+      "addressLabel": "Full Address *",
+      "addressPlaceholder": "Your complete residential address",
+      "submitButton": "Submit Application",
+      "submittingButton": "Submitting..."
+    },
+    "toast": {
+      "successTitle": "Application for Bima Sakhi Submitted!",
+      "successDescription": "Thank you for your interest. We will review your application and contact you shortly.",
+      "errorTitle": "Error Sending Application"
+    }
+  }
+}
